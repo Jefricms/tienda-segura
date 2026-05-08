@@ -1,0 +1,9 @@
+# Ignorar dependencias (muy pesadas para subir)
+node_modules/
+
+# Ignorar variables de entorno (datos sensibles/seguridad)
+.env
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
