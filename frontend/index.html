@@ -3,49 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tienda Segura - Mi Proyecto</title>
+    <title>Tienda Tech | Catálogo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <h1>Mi Tienda Tech</h1>
-    </header>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><i class="fas fa-microchip"></i> Tienda<span>Tech</span></a>
+            <div class="nav-links" style="display: flex; gap: 20px; align-items: center;">
+                <a href="registro.html" style="text-decoration: none; color: #4f46e5; font-weight: 600;">
+                    <i class="fas fa-user-plus"></i> Crear Cuenta
+                </a>
+                <div class="user-status"></div>
+            </div>
+        </div>
+    </nav>
 
-    <main>
-        <section id="lista-productos">
-            <h2>Catálogo de Productos</h2>
+    <main class="container">
+        <section id="productos">
+            <div class="section-header">
+                <h2><i class="fas fa-boxes"></i> Catálogo de Productos</h2>
+                <p>Añade equipos a tu carrito de compras.</p>
+            </div>
             <div id="contenedor-productos" class="grid-productos"></div>
-        </section>
-
-        <hr>
-
-        <section id="registro-seccion">
-            <h2>Registro de Usuario</h2>
-            <form id="form-registro">
-                <div class="form-group">
-                    <label for="nombre">Nombre Completo:</label>
-                    <input type="text" id="nombre" placeholder="Ej. Juan Pérez" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="email">Correo electrónico:</label>
-                    <input type="email" id="email" placeholder="usuario@correo.com" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="password">Contraseña:</label>
-                    <input type="password" id="password" placeholder="Mínimo 8 caracteres" required>
-                </div>
-                
-                <button type="submit" id="btn-registro">Registrarse</button>
-            </form>
-            <p id="mensaje-feedback" aria-live="polite"></p>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Sistema Web Seguro de Gestión</p>
-    </footer>
+    <div id="modal-carrito" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-shopping-cart"></i> Tu Carrito</h2>
+                <span class="close-btn" onclick="cerrarCarrito()">&times;</span>
+            </div>
+            <div id="items-carrito"></div>
+            <div class="modal-footer">
+                <div id="total-carrito">Total: S/ 0.00</div>
+                <button class="btn-primary" onclick="alert('Pedido procesado localmente')">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
